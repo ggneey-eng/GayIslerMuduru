@@ -394,7 +394,7 @@ document.getElementById("letter-next")
 
 // SCRAPBOOK İÇERİĞİ
 // TOPLAM FOTOĞRAF SAYISI
-const totalPhotos = 30;
+const totalPhotos = 35;
 
 // İsteğe bağlı başlık ve notlar
 // İstemediğin sayfaları buraya eklemene gerek yok.
@@ -411,7 +411,7 @@ const pageTexts = {
     title: "",
     note: ""
   },
-  16: {
+  19: {
     title: "Devamı gelecek",
     note: "defterin sonu değil, daha sonsuz sayfamız var"
   }
@@ -459,9 +459,12 @@ const photoNotes = {
   27: "Mola verdik, defalarca mola versek de önemli değildi. Yürüyüş yaptık, güldük, sadece biz vardık. Önemli olan sadece biz",
   28: "Benim sensörüm, yine bana ötmek için arabayı almaya geliyor benimle",
   29: "Hediyeni çaldığım için özür dilerim :D",
-
-  // Diğer fotoğrafları da buraya ekleyebilirsin
-  30: ""
+  30: "Karolina'ya attığımız bu foto olmasa başka fotoğrafımız yoktu bu zamandan",
+  31: "Kolunun altında delik mi var?",
+  32: "Doğru yere yerleştirene kadar hiç kriz geçirmemişsin gibi...",
+  33: "Neden ters, bilmiyorum. Sen legoyu yap, talimatları verir gibi yaparım.",
+  34: "Arabada film izlemek kafar basit bir eylem bile dünyanın en keyifli aktivitesine dönüşüyor seninle.",
+  35: "Otizm seviyemizin eşleştiği lavukla."
 };
 
 
