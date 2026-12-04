@@ -188,156 +188,169 @@ function startFlowerAnimation() {
 
 // KARŞILAMA SAYFASINDAN PUZZLE'A GEÇİŞ
 
+// document.getElementById("next-button")
+//   .addEventListener("click", () => {
+//     document.getElementById("welcome-screen")
+//       .classList.remove("active");
+
+//     document.getElementById("puzzle-screen")
+//       .classList.add("active");
+
+//     window.scrollTo(0, 0);
+//   })
+
+
+// // 16 PARÇALIK PUZZLE
+
+// const puzzleBoard = document.getElementById("puzzle-board");
+// const puzzleStatus = document.getElementById("puzzle-status");
+// const puzzleSuccess = document.getElementById("puzzle-success");
+// const shuffleButton = document.getElementById("shuffle-button");
+
+// const gridSize = 4;
+// const totalPieces = 16;
+
+// let puzzlePieces = [];
+// let selectedPiece = null;
+// let puzzleCompleted = false;
+
+// // Parçaları rastgele karıştır
+// function shufflePuzzle() {
+//   puzzlePieces = Array.from(
+//     { length: totalPieces },
+//     (_, i) => i
+//   );
+
+//   // Fisher-Yates karıştırma algoritması
+//   for (let i = puzzlePieces.length - 1; i > 0; i--) {
+//     const j = Math.floor(Math.random() * (i + 1));
+
+//     [puzzlePieces[i], puzzlePieces[j]] =
+//       [puzzlePieces[j], puzzlePieces[i]];
+//   }
+
+//   // Başlangıçta çözülmüş olmasın
+//   if (isPuzzleSolved()) {
+//     [puzzlePieces[0], puzzlePieces[1]] =
+//       [puzzlePieces[1], puzzlePieces[0]];
+//   }
+
+//   selectedPiece = null;
+//   puzzleCompleted = false;
+
+//   puzzleSuccess.hidden = true;
+//   shuffleButton.hidden = false;
+
+//   puzzleStatus.textContent =
+//     "İki parçaya sırayla dokunarak yerlerini değiştir.";
+
+//   renderPuzzle();
+// }
+
+// // Puzzle çözülmüş mü?
+// function isPuzzleSolved() {
+//   return puzzlePieces.every(
+//     (piece, index) => piece === index
+//   );
+// }
+
+// // Parçaları ekrana çiz
+// function renderPuzzle() {
+//   puzzleBoard.innerHTML = "";
+
+//   puzzlePieces.forEach((pieceId, position) => {
+//     const piece = document.createElement("button");
+
+//     piece.type = "button";
+//     piece.className = "puzzle-piece";
+
+//     const row = Math.floor(pieceId / gridSize);
+//     const col = pieceId % gridSize;
+
+//     piece.style.backgroundPosition =
+//       `${col * 100 / (gridSize - 1)}% ` +
+//       `${row * 100 / (gridSize - 1)}%`;
+
+//     piece.setAttribute(
+//       "aria-label",
+//       `Konum ${position + 1}, parça ${pieceId + 1}`
+//     );
+
+//     if (selectedPiece === position) {
+//       piece.classList.add("selected");
+//     }
+
+//     piece.addEventListener("click", () => {
+//       handlePieceClick(position);
+//     });
+
+//     puzzleBoard.appendChild(piece);
+//   });
+// }
+
+// // İki parçayı seçerek yer değiştir
+// function handlePieceClick(position) {
+//   if (puzzleCompleted) return;
+
+//   if (selectedPiece === null) {
+//     selectedPiece = position;
+//     renderPuzzle();
+//     return;
+//   }
+
+//   if (selectedPiece === position) {
+//     selectedPiece = null;
+//     renderPuzzle();
+//     return;
+//   }
+
+//   [puzzlePieces[selectedPiece], puzzlePieces[position]] =
+//     [puzzlePieces[position], puzzlePieces[selectedPiece]];
+
+//   selectedPiece = null;
+//   renderPuzzle();
+
+//   if (isPuzzleSolved()) {
+//     completePuzzle();
+//   }
+// }
+
+// // Puzzle tamamlanınca
+// function completePuzzle() {
+//   puzzleCompleted = true;
+
+//   puzzleStatus.textContent =
+//     "Bütün parçalar doğru yerinde! ♡";
+
+//   shuffleButton.hidden = true;
+//   puzzleSuccess.hidden = false;
+
+//   // Kutlama için papatyalar
+//   startFlowerAnimation();
+// }
+
+// // Yeniden karıştırma
+// shuffleButton.addEventListener("click", shufflePuzzle);
+
+
+// // PUZZLE'DAN MEKTUBA GEÇİŞ
+
+// document.getElementById("puzzle-next")
+//   .addEventListener("click", () => {
+//     document.getElementById("puzzle-screen")
+//       .classList.remove("active");
+
+//     document.getElementById("letter-screen")
+//       .classList.add("active");
+
+//     window.scrollTo(0, 0);
+//   });
+
+// KARŞILAMA SAYFASINDAN MEKTUBA GEÇİŞ - puzzle eklemek istediğinde ona göre sil burayı 
+
 document.getElementById("next-button")
   .addEventListener("click", () => {
     document.getElementById("welcome-screen")
-      .classList.remove("active");
-
-    document.getElementById("puzzle-screen")
-      .classList.add("active");
-
-    window.scrollTo(0, 0);
-  });
-
-
-// 16 PARÇALIK PUZZLE
-
-const puzzleBoard = document.getElementById("puzzle-board");
-const puzzleStatus = document.getElementById("puzzle-status");
-const puzzleSuccess = document.getElementById("puzzle-success");
-const shuffleButton = document.getElementById("shuffle-button");
-
-const gridSize = 4;
-const totalPieces = 16;
-
-let puzzlePieces = [];
-let selectedPiece = null;
-let puzzleCompleted = false;
-
-// Parçaları rastgele karıştır
-function shufflePuzzle() {
-  puzzlePieces = Array.from(
-    { length: totalPieces },
-    (_, i) => i
-  );
-
-  // Fisher-Yates karıştırma algoritması
-  for (let i = puzzlePieces.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-
-    [puzzlePieces[i], puzzlePieces[j]] =
-      [puzzlePieces[j], puzzlePieces[i]];
-  }
-
-  // Başlangıçta çözülmüş olmasın
-  if (isPuzzleSolved()) {
-    [puzzlePieces[0], puzzlePieces[1]] =
-      [puzzlePieces[1], puzzlePieces[0]];
-  }
-
-  selectedPiece = null;
-  puzzleCompleted = false;
-
-  puzzleSuccess.hidden = true;
-  shuffleButton.hidden = false;
-
-  puzzleStatus.textContent =
-    "İki parçaya sırayla dokunarak yerlerini değiştir.";
-
-  renderPuzzle();
-}
-
-// Puzzle çözülmüş mü?
-function isPuzzleSolved() {
-  return puzzlePieces.every(
-    (piece, index) => piece === index
-  );
-}
-
-// Parçaları ekrana çiz
-function renderPuzzle() {
-  puzzleBoard.innerHTML = "";
-
-  puzzlePieces.forEach((pieceId, position) => {
-    const piece = document.createElement("button");
-
-    piece.type = "button";
-    piece.className = "puzzle-piece";
-
-    const row = Math.floor(pieceId / gridSize);
-    const col = pieceId % gridSize;
-
-    piece.style.backgroundPosition =
-      `${col * 100 / (gridSize - 1)}% ` +
-      `${row * 100 / (gridSize - 1)}%`;
-
-    piece.setAttribute(
-      "aria-label",
-      `Konum ${position + 1}, parça ${pieceId + 1}`
-    );
-
-    if (selectedPiece === position) {
-      piece.classList.add("selected");
-    }
-
-    piece.addEventListener("click", () => {
-      handlePieceClick(position);
-    });
-
-    puzzleBoard.appendChild(piece);
-  });
-}
-
-// İki parçayı seçerek yer değiştir
-function handlePieceClick(position) {
-  if (puzzleCompleted) return;
-
-  if (selectedPiece === null) {
-    selectedPiece = position;
-    renderPuzzle();
-    return;
-  }
-
-  if (selectedPiece === position) {
-    selectedPiece = null;
-    renderPuzzle();
-    return;
-  }
-
-  [puzzlePieces[selectedPiece], puzzlePieces[position]] =
-    [puzzlePieces[position], puzzlePieces[selectedPiece]];
-
-  selectedPiece = null;
-  renderPuzzle();
-
-  if (isPuzzleSolved()) {
-    completePuzzle();
-  }
-}
-
-// Puzzle tamamlanınca
-function completePuzzle() {
-  puzzleCompleted = true;
-
-  puzzleStatus.textContent =
-    "Bütün parçalar doğru yerinde! ♡";
-
-  shuffleButton.hidden = true;
-  puzzleSuccess.hidden = false;
-
-  // Kutlama için papatyalar
-  startFlowerAnimation();
-}
-
-// Yeniden karıştırma
-shuffleButton.addEventListener("click", shufflePuzzle);
-
-
-// PUZZLE'DAN MEKTUBA GEÇİŞ
-
-document.getElementById("puzzle-next")
-  .addEventListener("click", () => {
-    document.getElementById("puzzle-screen")
       .classList.remove("active");
 
     document.getElementById("letter-screen")
@@ -394,7 +407,7 @@ document.getElementById("letter-next")
 
 // SCRAPBOOK İÇERİĞİ
 // TOPLAM FOTOĞRAF SAYISI
-const totalPhotos = 35;
+const totalPhotos = 41;
 
 // İsteğe bağlı başlık ve notlar
 // İstemediğin sayfaları buraya eklemene gerek yok.
@@ -411,7 +424,7 @@ const pageTexts = {
     title: "",
     note: ""
   },
-  19: {
+  23: {
     title: "Devamı gelecek",
     note: "defterin sonu değil, daha sonsuz sayfamız var"
   }
@@ -462,9 +475,15 @@ const photoNotes = {
   30: "Karolina'ya attığımız bu foto olmasa başka fotoğrafımız yoktu bu zamandan",
   31: "Kolunun altında delik mi var?",
   32: "Doğru yere yerleştirene kadar hiç kriz geçirmemişsin gibi...",
-  33: "Neden ters, bilmiyorum. Sen legoyu yap, talimatları verir gibi yaparım.",
+  33: "Sen legoyu yap, talimatları verir gibi yaparım. Mutfakta sana yardım ederken sadece kepçeyi tutmak gibi bir şey",
   34: "Arabada film izlemek kafar basit bir eylem bile dünyanın en keyifli aktivitesine dönüşüyor seninle.",
-  35: "Otizm seviyemizin eşleştiği lavukla."
+  35: "Arkadaki manzaranın pek bir önemi yok. Yanımda sen varsan, en güzel manzara sensin.",
+  36: "Otizm seviyemizin eşleştiği lavuk ile",
+  37: "Senin McDonald's kuponlarını hiç ettik afiyetle. Patates canavarım",
+  38: "Kendine... Ay pardon bebeğimize  beğenmişsin bunu aşkım alalım hemen",
+  39: "Aşkım bak, sana geliyorum diye bu kadar güzel gökyüzü. Zaten varlığın renklendiriyor dünyamı",
+  40: "VUTUTUTUTUTU ama gergin. Hava bozuk.",
+  41: "Aheste aheste loot yaparak delirttiğim lavuk ile"
 };
 
 
