@@ -424,7 +424,7 @@ const pageTexts = {
     title: "",
     note: ""
   },
-  23: {
+  21: {
     title: "Devamı gelecek",
     note: "defterin sonu değil, daha sonsuz sayfamız var"
   }
@@ -488,8 +488,8 @@ const photoNotes = {
 
 
  // Ortadaki fotoğraflar: ikişerli
-for (let i = 2; i < totalPhotos; i += 2) {
-  const pageNumber = scrapbookPages.length + 1;
+for (let i = 2; i < totalPhotos - 1; i += 2) {
+    const pageNumber = scrapbookPages.length + 1;
   const pageText = pageTexts[pageNumber] || {};
 
   scrapbookPages.push({
@@ -516,7 +516,7 @@ scrapbookPages.push({
   title: lastPageText.title || "",
   note: lastPageText.note || "",
   photos: [
-    { src: `photos/foto${totalPhotos}.jpg`, caption: "" }
+{ src: `photos/foto${totalPhotos}.jpg`, caption: photoNotes[totalPhotos] || "" }
   ]
 });
 
